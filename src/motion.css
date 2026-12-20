@@ -1,0 +1,39 @@
+/* Motion stays light: opacity/translate for reveals and transform for hover. */
+.scroll-progress{position:fixed;top:0;left:0;right:0;height:3px;background:#d9f97a;z-index:100;transform:scaleX(var(--scroll-progress,0));transform-origin:left;pointer-events:none}
+.site-shell{overflow:visible}
+.header{transition:background-color .3s,box-shadow .3s,border-color .3s}
+.header.is-scrolled{background:#fafaf8f7;box-shadow:0 12px 28px #0d0d0d0d;border-bottom:1px solid #e5e5e0}
+.desktop-nav a{position:relative}
+.desktop-nav a:after{content:'';position:absolute;left:0;right:100%;bottom:-8px;height:2px;background:#0d0d0d;transition:right .25s cubic-bezier(.22,1,.36,1)}
+.desktop-nav a:hover:after,.desktop-nav a:focus-visible:after{right:0}
+.hero-photo{translate:0 var(--hero-shift,0px);scale:1.08;will-change:translate}
+.search-panel{animation:searchEnter .8s .35s cubic-bezier(.22,1,.36,1) both}
+.motion-target{opacity:0;translate:0 26px;transition:opacity .72s cubic-bezier(.22,1,.36,1),translate .72s cubic-bezier(.22,1,.36,1);transition-delay:var(--reveal-delay,0ms)}
+.motion-target.is-visible{opacity:1;translate:0 0}
+.property-card,.value-card,.category-card{will-change:transform}
+.property-card:hover{transform:translateY(-8px)}
+.property-card .property-image .photo,.category-card .photo,.story>.photo{transition:transform .7s cubic-bezier(.22,1,.36,1),filter .5s}
+.property-card:hover .property-image .photo{transform:scale(1.055)}
+.category-card:hover .photo{transform:scale(1.07);filter:brightness(.54)}
+.story:hover>.photo{transform:scale(1.018)}
+.button svg:last-child,.text-link svg:last-child,.category-card svg,.property-info .text-link svg{transition:transform .25s cubic-bezier(.22,1,.36,1)}
+.button:hover svg:last-child,.text-link:hover svg:last-child,.category-card:hover svg,.property-info .text-link:hover svg{transform:translateX(4px)}
+.favorite,.view-controls button,.how-steps button{transition:transform .25s cubic-bezier(.22,1,.36,1),background-color .25s,color .25s}
+.favorite:hover,.view-controls button:hover{transform:scale(1.1)}.favorite:active,.view-controls button:active{transform:scale(.94)}
+.how-visual>.photo,.main-gallery>.photo,.gallery-display>.photo{animation:imageSwap .5s cubic-bezier(.22,1,.36,1) both}
+.how-steps button.selected{box-shadow:0 8px 25px #d9f97a35}
+.floating-card{transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s}
+.floating-card:hover{transform:translateY(-5px);box-shadow:0 24px 48px #0003}
+.overlay{animation:veilIn .22s ease-out both}
+.drawer{animation:drawerIn .36s cubic-bezier(.22,1,.36,1) both}
+.form-modal,.video-modal,.gallery-modal{animation:modalIn .35s cubic-bezier(.22,1,.36,1) both}
+.scroll-top{position:fixed;right:24px;bottom:24px;z-index:45;width:48px;height:48px;border:0;border-radius:50%;display:grid;place-items:center;background:#0d0d0d;color:#d9f97a;box-shadow:0 14px 30px #0003;opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .25s,transform .25s,background .25s}
+.scroll-top.is-visible{opacity:1;pointer-events:auto;transform:translateY(0)}.scroll-top:hover{background:#303030;transform:translateY(-3px)}
+@keyframes searchEnter{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes imageSwap{from{opacity:.5;transform:scale(1.025)}to{opacity:1;transform:scale(1)}}
+@keyframes veilIn{from{opacity:0}to{opacity:1}}
+@keyframes drawerIn{from{transform:translateX(100%)}to{transform:translateX(0)}}
+@keyframes modalIn{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:700px){.hero-photo{scale:1.05}.scroll-top{right:16px;bottom:20px}.detail-page~.scroll-top{bottom:82px}}
+@media(max-width:700px){body:has(.detail-page) .scroll-top{bottom:88px}}
+@media(prefers-reduced-motion:reduce){.scroll-progress{display:none}.hero-photo{translate:none;scale:1;will-change:auto}.search-panel,.how-visual>.photo,.main-gallery>.photo,.gallery-display>.photo,.overlay,.drawer,.form-modal,.video-modal,.gallery-modal{animation:none!important}.motion-target{opacity:1;translate:none;transition:none}.property-card,.value-card,.category-card{will-change:auto}.floating-card:hover,.story:hover>.photo,.property-card:hover,.category-card:hover .photo,.property-card:hover .property-image .photo,.button:hover svg:last-child,.text-link:hover svg:last-child{transform:none}.scroll-top{transition:none}}

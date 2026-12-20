@@ -1,0 +1,13 @@
+node_modules/
+dist/
+tsconfig.tsbuildinfo
+*.log
+.env
+.env.*
+!.env.example
+31197d30ac50296f66316c7716e1542b_frames/
+31197d30ac50296f66316c7716e1542b_frames.zip
+/31197d30ac50296f66316c7716e1542b.mp4
+public/31197d30ac50296f66316c7716e1542b_frames/
+videoframe_20849.png
+Realestate link.txt
